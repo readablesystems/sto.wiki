@@ -51,3 +51,7 @@ This method may be invoked after install or if the transaction aborts. Whether t
 ### `void unlock(TransItem& item)`
 
 This method is invoked after the install phase or if the transaction aborts. It should release the corresponding locks acquired by the `lock` method for the given `TItem`. In principle it will only be called for `ITtem`s whose locks are still held. Note that STO doesn't have visibility of user-defined locking behavior, so it's important that the data type register locking information correctly with STO by invoking `lock` methods correctly or manually setting flags in the `TItem` (which should be considered a hack and not recommended).
+
+### Other Methods
+
+Note that the `TObject` interface doesn't cover all methods that need to be implemented to have a fully functional transactional data type; it merely ensures adherence to the STO interface. One should implement all other transactional methods (e.g. transactional insert/delete for trees, transactional pop for queue, etc.) in addition to the `TObject` virtual methods to have a fully functional data type.
