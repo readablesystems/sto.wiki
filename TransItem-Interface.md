@@ -1,6 +1,6 @@
-`TransItem` is the abstract representation of a transaction tracking set entry in STO. All concurrency control operations are invoked on `TransItem`s. A `TransItem` can be used to represent generic memory words, a row or a tuple in a database, or abstract state such as predicates or key range of a tree.
+`TransItem` is the abstract representation of an entry of the transaction tracking set in STO. All concurrency control operations are invoked on `TransItem`s. A `TransItem` can be used to represent generic memory words, a row or a tuple in a database, or abstract state such as predicates or the key range of a tree.
 
-The class `TransItem` is defined and implemented in `sto-core/TransItem.hh`. Many aspects of the `TransItem` interface is internal to STO and not used directly by data types. The most important `TransItem`-related methods are listed below.
+The class `TransItem` is defined and implemented in `sto-core/TransItem.hh`. Many aspects of the `TransItem` interface is internal to STO and not used directly by data types. The most important public-facing `TransItem`-related methods are listed below.
 
 ## Tracking Set Access
 
@@ -11,11 +11,13 @@ template <typename T>
 TranxProxy& Sto::item(TObject *owner, T key) // Define in sto-core/Transaction.hh
 ```
 
-Note: the returned `TransProxy` object contains a reference to the underlying `TransItem` should behave mostly like a `TransItem` object.
+This will also create a new tracking set entry if needed.
+
+Note: the returned `TransProxy` object contains a reference to the underlying `TransItem` and should behave mostly like a `TransItem` object.
 
 ## Concurrency Control
 
-Transactional data types or other STO applications register read/write accesses with the STO core through `TransItem`. STO performs concurrency control based on `TransItem` calls.
+Transactional data types or other STO applications register read/write accesses with the STO core through calls on `TransItem`. STO performs concurrency control based on `TransItem` calls.
 
 ### `acquire_write()` Methods
 
@@ -40,6 +42,10 @@ These methods take reference of a "version number" associated with the `TransIte
 and optionally the new data that overwrites the existing data. The version number is
 added as an argument to support concurrency control mechanisms like TicToc, SwissTM,
 or eager locking.
+
+The latter three of the four methods support three different ways of constructing the
+write data that's buffered in a `TransItem`: copy construction, move construction, or
+argument forwarding. The latter two require C++11.
 
 `VersionBase<VersImpl>` is an interface class of all version number implementations.
 Different version numbers implement different concurrency control mechanisms.
