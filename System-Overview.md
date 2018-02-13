@@ -8,11 +8,18 @@ All STO core library files are located in the `sto-core/` directory.
 
 STO is centered around an abstraction (or interface) called the `TObject`. Objects that implement the `TObject` interface properly interact with STO internals to ensure isolated and atomic execution of a transaction. From the user's perspective, `TObject` functions just like a normal object, except that the transactional methods can only be used within a STO transaction, and some operations may throw an exception or return an additional value indicating that the transaction should prematurely abort.
 
-Like other STM systems, STO manages a transaction read/write tracking set for each active transaction. The tracking set is private to the active transaction and not shared with other transactions. STO uses an abstraction called the `TItem` to represent entries in the transaction tracking set.
+Like other STM systems, STO manages a transaction read/write tracking set for each active transaction. The tracking set is private to the active transaction and not shared with other transactions. STO uses an abstraction called the `TransItem` to represent entries in the transaction tracking set.
 
 STO also implements multiple concurrency control (CC) mechanisms. The default mechanism is optimistic concurrency control (OCC). All CC mechanisms guarantee serializability.
 
 STO also optionally supports opacity (for selected CC mechanisms only).
+
+Read more:
+* [[TObject|TObject Interface]]
+
+* [[TransItem|TransItem Interface]]
+
+* [[Concurrency Control|STO Version Classes]]
 
 ## Data Type Library
 
