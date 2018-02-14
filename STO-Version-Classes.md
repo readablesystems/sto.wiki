@@ -128,3 +128,15 @@ protected:
 ```
 
 All methods whose names begin with `cp_` are used during the commit protocol only. It usually means they are used in the `TObject` interface methods. Note the `observe_read()` and `acquire_write()` methods, which correspond to (and not to be confused with) `TransItem::observe()` and `TransItem::acquire_write()` methods. These methods are called by `TransItem` methods internally and are usually not used directly by data types. Data types simply declare the version class to use and pass version objects along through the `TransItem` interface.
+
+## Available CC Mechanisms
+
+STO currently support the following CC mechanisms, each implemented by a separate version class:
+
+1. **OCC**, implemented by classes `TVersion` or `TNonopaqueVersion` in `sto-core/OCCVersions.hh`, depending on whether opacity is needed.
+2. **2PL** (reader-writer lock), implemented by class `TLockVersion<false>` (template parameter indicates whether locking is adaptive) in `sto-core/EagerVersions.hh`.
+3. **Adaptive reader-writer lock**, implemented by class `TLockVersion<true>` in `sto-core/EagerVersions.hh`.
+4. **SwissTM-style CC** (with contention manager and eager writer locking), implemented by class `TSwissVersion` in `sto-core/EagerVersions.hh`.
+5. **TicToc**, implemented by `TicTocVersion` or `TicTocCompressedVersion` in `sto-core/TicTocVersions.hh`.
+
+Implementations of concurrency control algorithms of these mechanisms are to be found in file `sto-core/ConcurrencyControl.hh`.
