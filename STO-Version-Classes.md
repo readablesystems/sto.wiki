@@ -1,6 +1,6 @@
 Concurrency Control (CC) in STO is implemented by individual "version" classes. We use the term "version" here to note the optimistic origin of STO's system architecture. The current STO architecture is no longer restricted to OCC only, but the term "version" is preserved. A STO "version" may actually be a lock, in case of pessimistic CC, or a more complex combination of timestamps as in the case of TicToc.
 
-All STO versions adhere to the same interface so that a data type doesn't have to create separate implementations for different CCs. It also makes it possible for STO to use a unified commit protocol for all CC mechanisms. To minimize run-time overhead of such an interface, this interface is enforced at compile time through the use of a C++ Curiously Recurring Template Pattern (CRTP). The interface is defined in `sto-core/VersionBase.hh`.
+All STO versions adhere to the same interface so that a data type doesn't have to create separate implementations for different CCs. It also makes it possible for STO to use a unified commit protocol for all CC mechanisms. To minimize run-time overhead of such an interface, this interface is enforced at compile time through the use of a C++ [Curiously Recurring Template Pattern (CRTP)](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern). The interface is defined in `sto-core/VersionBase.hh`.
 
 ## Native Representation
 
