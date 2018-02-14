@@ -136,7 +136,13 @@ STO currently support the following CC mechanisms, each implemented by a separat
 1. **OCC**, implemented by classes `TVersion` or `TNonopaqueVersion` in `sto-core/OCCVersions.hh`, depending on whether opacity is needed.
 2. **2PL** (reader-writer lock), implemented by class `TLockVersion<false>` (template parameter indicates whether locking is adaptive) in `sto-core/EagerVersions.hh`.
 3. **Adaptive reader-writer lock**, implemented by class `TLockVersion<true>` in `sto-core/EagerVersions.hh`.
-4. **SwissTM-style CC** (with contention manager and eager writer locking), implemented by class `TSwissVersion` in `sto-core/EagerVersions.hh`.
-5. **TicToc**, implemented by `TicTocVersion` or `TicTocCompressedVersion` in `sto-core/TicTocVersions.hh`.
+4. **SwissTM-style CC** [1] (with contention manager and eager writer locking), implemented by class `TSwissVersion` in `sto-core/EagerVersions.hh`.
+5. **TicToc** [2], implemented by `TicTocVersion` or `TicTocCompressedVersion` in `sto-core/TicTocVersions.hh`.
 
 Implementations of concurrency control algorithms of these mechanisms are to be found in file `sto-core/ConcurrencyControl.hh`.
+
+## References
+
+[1] Dragojević, Aleksandar, Rachid Guerraoui, and Michal Kapalka. "Stretching transactional memory." ACM sigplan notices. Vol. 44. No. 6. ACM, 2009. [Paper (ACM membership required)](https://dl.acm.org/citation.cfm?id=1542494)
+
+[2] Yu, Xiangyao, et al. "Tictoc: Time traveling optimistic concurrency control." Proceedings of the 2016 International Conference on Management of Data. ACM, 2016. [Paper](https://people.csail.mit.edu/devadas/pubs/tictoc.pdf)
