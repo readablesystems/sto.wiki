@@ -23,7 +23,7 @@ The test framework consists of two main classes: `TransactionGuard` and `TestTra
 
 Once a `TestTransaction` object is created, the thread switches to executing the newly created (test) transaction. The `TestTransaction::use()` method let you switch to another transaction during the test, simulating transaction interleaving. At the end of the test, `TestTransaction::try_commit()` should be called to test/verify whether the test transaction can commit.
 
-If exceptions are thrown, which may be necessary in tests where opacity is being tested, the test may end without `try_commit()` being called. In this case, the exception should be caught and the `TestTransaction::hard_reset()` static method should be used to restore the testing framework to a consistent state, before executing new tests using additional `TestTransaction` or `TransactionGuard` objects.
+If exceptions are thrown, which may be necessary in tests where opacity is being tested, the test may end without `try_commit()` being called. In this case, the exception should be caught and the `TestTransaction::hard_reset()` static method should be used to restore the testing framework to a consistent state. This clean-up step is mandatory before executing additional tests using `TestTransaction` and/or `TransactionGuard` objects.
 
 ### Example
 ```cpp
