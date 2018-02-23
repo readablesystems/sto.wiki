@@ -7,4 +7,5 @@ Quick links:
 * [[System Overview|System Overview]]
 * [[Data Types|Data Types]]
 * [[Examples|Examples]]
+* [[Testing|Testing]]
 * [[Advanced Build Options|Build Options]]
