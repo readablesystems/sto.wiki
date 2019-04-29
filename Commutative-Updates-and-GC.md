@@ -12,8 +12,8 @@ In particular let's discuss how to guarantee (3) (no leak).
 
 When `PV` is introduced, the installation/flattening procedure will traverse down the version chain and mark all subsequent versions at garbage. This is however not sufficient to guarantee (3) because of concurrent pending version installations. The traversal down the chain might miss concurrently inserted versions older than `PV`. So we will potentially need multiple traversals. We need to make sure:
 
-1. All versions installed under `PV` are *always* reachable via a traversal from `PV` *at any given time* after their insertion to the version chain.
-2. All versions installed under `PV` at any possible time will be visited *at least once* by a traversal to mark it as garbage.
+1. All versions installed under `PV` are **always** reachable via a traversal from `PV` **at any given time** after their insertion to the version chain.
+2. All versions installed under `PV` at any possible time will be visited **at least once** by a traversal to mark it as garbage.
 
 The proposed GC marking plan:
 
