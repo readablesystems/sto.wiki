@@ -25,7 +25,7 @@ At pending version installation (STO `lock`) time:
 
 The argument is that this would satisfy the no leak property.
 
-Claim 1: It is not possible to construct a version chain that contains a leak without a _boundary link_. A boundary link is a link from a flat `COMMITTED` version to any non-GCed version (type A), or a link from any GCed version to any non-GCed version (type B).
+*Claim 1:* It is not possible to construct a version chain that contains a leak without a _boundary link_. A boundary link is a link from a flat `COMMITTED` version to any non-GCed version (type A), or a link from any GCed version to any non-GCed version (type B).
 
 A leaky chain is a version chain where a flat `COMMITTED` version is followed by one or more non-GCed version in the steady state.
 
@@ -36,9 +36,15 @@ In a version chain without boundary links:
 
 By 1 and 2, flat `COMMITTED` versions must be followed by only GCed versions all the way down in a non-leaky chain. This proves Claim 1.
 
-Claim 2: In a leaky chain, the GC enqueuing protocol transforms the chain into a non-leaky one. Or equivalently, given
+*Claim 2:* In a leaky chain, the GC enqueuing protocol transforms the chain into a non-leaky one. Or equivalently, given
 a leaky chain, the GC enqueuing protocol erases all boundary links.
 
-For type A boundary links `PV->NV`: `NV` will detect a flat `COMMITTED` version and mark itself as GCed, erasing the type A link. This might create a type B link from `NV` to the older version. However, any such type B links are erased by a traversal down the chain initiated at `NV`.
+For type A boundary links `PV->NV`: `NV` will detect a flat `COMMITTED` version and mark itself as GCed, erasing the type A link. This might create a type B link from `NV` to the older version. However, any such type B link is erased by a traversal down the chain initiated at `NV`.
 
-For type B boundary links `NNV->NV`: `NV` will detect a GCed version and mark itself as GCed, erasing the type B link. This again might create another type B link from `NV` to the older version. Any such type newly created type B links are erased by a traversal down the chain by `NV`.
+For type B boundary links `NNV->NV`: `NV` will detect a GCed version and mark itself as GCed, erasing the type B link. This again might create another type B link from `NV` to the older version. Any such newly created type B link are erased by a traversal down the chain by `NV`.
+
+This proves Claim 2.
+
+If we change the traversal procedure to terminate at a version already marked GCed or a flat `COMMITTED` version, the two proofs above still hold.
+
+This termination condition also means that the downward version chain traversal never accesses beyond the next older flat `COMMITTED` version, which in turn guarantees that it never access a freed/recycled version.
