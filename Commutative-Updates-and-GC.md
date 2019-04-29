@@ -15,7 +15,7 @@ When `PV` is introduced, the installation/flattening procedure will traverse dow
 1. All versions installed under `PV` are **always** reachable via a traversal from `PV` **at any given time** after their insertion to the version chain.
 2. All versions installed under `PV` at any possible time will be visited **at least once** by a traversal to mark it as garbage.
 
-The proposed GC marking plan:
+The proposed **GC enqueue protocol**:
 
 At pending version installation (STO `lock`) time:
 
@@ -25,7 +25,7 @@ At pending version installation (STO `lock`) time:
 
 The argument is that this would satisfy the no leak property.
 
-**Claim 1:** It is not possible to construct a version chain that contains a leak without a _boundary link_. A boundary link is a link from a flat `COMMITTED` version to any non-GCed version (type A), or a link from any GCed version to any non-GCed version (type B).
+**Claim 1**: It is not possible to construct a version chain that contains a leak without a _boundary link_. A boundary link is a link from a flat `COMMITTED` version to any non-GCed version (type A), or a link from any GCed version to any non-GCed version (type B).
 
 A leaky chain is a version chain where a flat `COMMITTED` version is followed by one or more non-GCed version in the steady state.
 
@@ -36,7 +36,7 @@ In a version chain without boundary links:
 
 By 1 and 2, flat `COMMITTED` versions must be followed by only GCed versions all the way down in a non-leaky chain. This proves Claim 1.
 
-**Claim 2:** In a leaky chain, the GC enqueuing protocol transforms the chain into a non-leaky one. Or equivalently, given
+**Claim 2**: In a leaky chain, the GC enqueuing protocol transforms the chain into a non-leaky one. Or equivalently, given
 a leaky chain, the GC enqueuing protocol erases all boundary links.
 
 For type A boundary links `PV->NV`: `NV` will detect a flat `COMMITTED` version and mark itself as GCed, erasing the type A link. This might create a type B link from `NV` to the older version. However, any such type B link is erased by a traversal down the chain initiated at `NV`.
