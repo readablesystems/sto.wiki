@@ -45,6 +45,6 @@ For type B boundary links `NNV->NV`: `NV` will detect a GCed version and mark it
 
 This proves Claim 2.
 
-If we change the traversal procedure to terminate at a version already marked GCed or a flat `COMMITTED` version, the two proofs above still hold.
+If we change the traversal procedure to terminate at a version already marked GCed or a flat `COMMITTED` version, the two proofs above still hold. (Because additional boundary links are only created if the pointed-to version is a non-GCed version. Marking a version GCed won't introduce any boundary links if the older version is already marked GCed.)
 
 This termination condition also means that the downward version chain traversal never accesses beyond the next older flat `COMMITTED` version, which in turn guarantees that it never access a freed/recycled version.
